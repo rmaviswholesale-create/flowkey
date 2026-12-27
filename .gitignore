@@ -1,0 +1,8 @@
+/target/
+.worktrees/
+/dist/
+/vendor/
+.superpowers/
+*.bin
+*.wav
+*.log
