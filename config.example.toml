@@ -1,0 +1,82 @@
+# FlowKey example configuration for Lenovo IdeaPad 1 14IGL7 (Intel Pentium Silver N5030)
+# Place at: %APPDATA%\FlowKey\config.toml
+# API keys are stored separately via Windows DPAPI in %APPDATA%\FlowKey\secrets.json
+# or supplied via environment variables: GROQ_API_KEY, OPENAI_API_KEY, DEEPGRAM_API_KEY.
+
+privacy_mode = "HybridAuto" # "LocalOnly" | "CloudFast" | "HybridAuto"
+
+[local]
+sidecar_path = "bin/whisper-server.exe"
+models_dir = "models"
+active_model = "ggml-base.en-q5_1.bin"
+threads = 3                  # Keep 1 core free on 4-core N5030 for responsive UI
+port = 18432                 # Strictly bound to 127.0.0.1
+idle_unload_secs = 75        # Kills whisper-server.exe to return 100% model RAM
+language = "en"
+vad_enabled = true
+silence_stop_ms = 0          # 0 = manual stop; e.g. 1800 for hands-free auto-stop
+
+[cloud]
+provider = "Groq"            # "Groq" | "OpenAi" | "Deepgram" | "CustomOpenAiCompat"
+groq_model = "whisper-large-v3-turbo"
+openai_model = "gpt-4o-mini-transcribe"
+deepgram_model = "nova-3"
+custom_base_url = ""
+custom_model = ""
+enable_llm_polish = false
+llm_endpoint = "https://api.groq.com/openai/v1/chat/completions"
+llm_model = "llama-3.3-70b-versatile"
+timeout_ms = 12000
+fallback_to_local_on_error = true
+
+[privacy]
+auto_lock_password_fields = true
+auto_lock_incognito = true
+skip_history_when_sensitive = true
+redact_secret_patterns = true
+sensitive_processes = [
+  "1password", "bitwarden", "keepass", "keepassxc",
+  "dashlane", "lastpass", "nordpass", "enpass", "protonpass"
+]
+sensitive_title_keywords = [
+  "password", "passphrase", "secret", "api key", "token", "credential",
+  "ssn", "social security", "credit card", "debit card", "cvv",
+  "bank", "chase", "wells fargo", "paypal", "venmo", "stripe",
+  "tax", "irs", "mychart", "authenticator", "2fa", "seed phrase"
+]
+
+[dictation]
+filler_level = "Standard"    # "Off" | "Light" | "Standard" | "Aggressive"
+enable_self_correction = true
+enable_spoken_formatting = true
+enable_smart_lists = true
+command_wake_prefix = "flow command"
+dictionary = [
+  # { term = "FlowKey", aliases = ["flow key", "flo key"] },
+  # { term = "IdeaPad", aliases = ["idea pad"] },
+]
+snippets = [
+  # { trigger = "my sign off", expansion = "Best,\nRico" },
+]
+app_styles = []
+
+[input_rescue]
+enabled = true
+space_chatter_ms = 65
+backspace_chatter_ms = 75
+space_block_autorepeat = true
+space_stuck_hold_ms = 380
+backspace_max_repeats_per_sec = 10
+backspace_max_burst = 18
+extra_debounced_vks = []
+
+[ui]
+keyboard_visible_on_start = false
+keyboard_mode = "CompactRescue" # "CompactRescue" | "FullQwerty" | "Symbols"
+hold_to_talk_threshold_ms = 350
+hotkey_mouse_xbutton = 2        # Mouse XButton2 (forward side button); null to disable
+sound_cues = false
+
+[history]
+enabled = true
+max_entries = 500

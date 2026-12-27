@@ -1,0 +1,21 @@
+[package]
+name = "flowkey-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+flowkey-core.workspace = true
+hound.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+ureq = { version = "2.12", default-features = false, features = ["json", "native-tls"] }
+
+[target.'cfg(not(target_os = "windows"))'.dependencies]
+ureq = { version = "2.12", default-features = false, features = ["json", "tls"] }
