@@ -1,6 +1,6 @@
 # FlowKey — Hybrid Native Windows Dictation Suite Specification
 
-**Target Hardware:** Lenovo IdeaPad 1 14IGL7 (`LENOVO_MT_82V6_BU_idea_FM_IdeaPad 1 14IGL7`, BIOS `KKCN10WW`, `RICOS-LAPTOP-HO`)
+**Target Hardware:** Lenovo IdeaPad 1 14IGL7 (`LENOVO_MT_82V6_BU_idea_FM_IdeaPad 1 14IGL7`)
 **License:** Dual-licensed MIT OR Apache-2.0
 **Stack:** Custom Rust + `windows-rs` (`0.62`) + Direct2D / DirectWrite + C++17 `whisper.cpp` (`v1.9.6`) sidecar
 **Version:** `0.1.0`
@@ -9,7 +9,7 @@
 
 ## 1. Hardware Profile & Resource Constraints
 
-From the attached Windows System Information snapshot for `RICOS-LAPTOP-HO`:
+From the Windows System Information profile for the Lenovo IdeaPad 1 14IGL7 (`82V6`):
 
 | Property | Value | Engineering Implication |
 |---|---|---|

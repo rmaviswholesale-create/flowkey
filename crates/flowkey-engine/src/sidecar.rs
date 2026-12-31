@@ -635,6 +635,7 @@ server.serve_forever()
         let _ = fs::remove_dir_all(&dir);
     }
 
+    #[cfg(unix)]
     #[test]
     fn sidecar_lifecycle_health_inference_switch_model_and_idle_unload() {
         let dir = temp_test_dir("lifecycle");
@@ -686,6 +687,7 @@ server.serve_forever()
         let _ = fs::remove_dir_all(&dir);
     }
 
+    #[cfg(unix)]
     #[test]
     fn sidecar_wait_ready_fails_fast_on_premature_exit_and_drop_cleans_up() {
         let dir = temp_test_dir("exit-drop");
