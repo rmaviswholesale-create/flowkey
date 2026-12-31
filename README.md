@@ -1,6 +1,6 @@
 # FlowKey
 
-**FlowKey** is a lightweight, native Windows dictation and hardware key-rescue suite engineered specifically for **Rico's Lenovo IdeaPad 1 14IGL7 (`82V6`)** powered by the **Intel Pentium Silver N5030** (Gemini Lake Refresh, **SSE4.2 max** — no AVX/AVX2/FMA/F16C/BMI2).
+**FlowKey** is a lightweight, native Windows dictation and hardware key-rescue suite engineered specifically for the **Lenovo IdeaPad 1 14IGL7 (`82V6`)** powered by the **Intel Pentium Silver N5030** (Gemini Lake Refresh, **SSE4.2 max** — no AVX/AVX2/FMA/F16C/BMI2).
 
 - **Zero Electron / WebView2 / Python / Node**: pure Rust + Win32 + Direct2D (`~10–18 MB` idle RAM, `0%` idle CPU).
 - **N5030-Safe Local Whisper Sidecar**: statically linked `whisper.cpp v1.9.6` (`whisper-server.exe`) compiled strictly for SSE4.2, bound to `127.0.0.1`, and automatically unloaded after **75 s** idle.
